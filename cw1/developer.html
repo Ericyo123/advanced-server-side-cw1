@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Hub — Alumni Influencers Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body { background: #0a0a0c; overflow-x: hidden; }
+        .dev-container { max-width: 1050px; margin: 0 auto; padding: 1rem; position: relative; z-index: 2; }
+        .dev-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+        .dev-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+        .dev-card { padding: 2rem; }
+        .key-row { 
+            background: rgba(255,255,255,0.04); 
+            border: 1px solid var(--border); 
+            border-radius: 12px; 
+            padding: 1rem; 
+            margin-bottom: 0.75rem; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-sizing: border-box;
+        }
+        .key-row:hover { background: rgba(255,255,255,0.08); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        .key-info { flex: 1 1 auto; display: flex; align-items: center; gap: 0.75rem; min-width: 140px; }
+        .key-name { color: #ffffff !important; font-weight: 700; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .key-token-val { flex: 1 1 auto; font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 0.75rem; opacity: 0.6; text-align: left; min-width: 100px; margin: 0; }
+        .key-actions { flex: 0 0 auto; display: flex; justify-content: flex-end; margin-left: auto; }
+        
+        .status-badge { font-size: 0.65rem; padding: 0.15rem 0.6rem; border-radius: 100px; font-weight: 700; text-transform: uppercase; flex-shrink: 0; }
+        .status-active { background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2); }
+        .status-revoked { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+        
+        #keyAlertContainer { width: 100%; margin-bottom: 1.5rem; }
+        .active-new-key-box { margin-top: 0 !important; }
+
+        .revoke-btn { color: var(--error) !important; border-color: rgba(239,68,68,0.2) !important; font-weight: 700; font-size: 0.8rem !important; }
+        .revoke-btn:hover { background: var(--error) !important; color: white !important; }
+        
+        .btn-success { background: var(--success) !important; color: white !important; }
+        .p-3 { padding: 1.5rem !important; }
+
+        @media (max-width: 1400px) {
+            .key-token-val { display: none; }
+            .key-info { flex: 1; max-width: 70%; }
+        }
+        @media (max-width: 900px) {
+            .bid-grid { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 650px) {
+            .key-row { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
+            .key-info { width: 100%; max-width: 100%; }
+            .key-actions { width: 100%; }
+            .revoke-btn { width: 100%; justify-content: center; }
+        }
+
+        /* - Custom Modal - */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-box {
+            background: #111114;
+            border: 1px solid var(--primary);
+            width: 95%;
+            max-width: 400px;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-box h3 { margin-top: 0; margin-bottom: 0.75rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; }
+        .modal-actions { display: flex; justify-content: stretch; gap: 0.75rem; margin-top: 1.5rem; }
+        .modal-actions .btn { flex: 1; white-space: nowrap; justify-content: center; padding: 0.6rem 1rem; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    
+    <div class="dev-container">
+        <header class="dev-header">
+            <div>
+                <h1 class="gradient-text" style="font-size:2rem;margin:0;"><i class="fas fa-terminal"></i> Developer Hub</h1>
+                <p class="text-muted" style="margin-top:0.25rem;font-size:0.8rem;">Build integrations and monitor usage metrics.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;margin-left:auto;text-align:right;">
+                <div id="devUserInfo" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">
+                    <i class="fas fa-user-circle"></i> <span id="devUserName">Developer</span>
+                </div>
+                <div style="display:flex;gap:0.75rem;">
+                    <button class="btn btn-ghost btn-sm" id="devLogoutBtn" style="color:#ff4d4d;font-size:0.75rem;padding:0.35rem 0.75rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    <button class="btn btn-primary btn-sm" id="genKeyBtn" style="font-size:0.75rem;padding:0.4rem 0.9rem;box-shadow:0 0 15px var(--primary-glow);"><i class="fas fa-plus"></i> Generate Key</button>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- Stats Overview -->
+        <div class="dev-stats" id="devStatsContainer">
+            <div class="stats-counter glass" style="padding:1.25rem;">
+                <div class="num gradient-text" id="totalKeys" style="font-size:1.75rem;">0</div>
+                <div class="lbl" style="font-size:0.7rem;">Total Keys</div>
+            </div>
+            <div class="stats-counter glass" style="padding:1.25rem;">
+                <div class="num gradient-text" id="activeCalls" style="font-size:1.75rem;">0</div>
+                <div class="lbl" style="font-size:0.7rem;">Usage Month</div>
+            </div>
+            <div class="stats-counter glass" style="padding:1.25rem;">
+                <div class="num gradient-text" style="font-size:0.9rem;word-break:break-all;" id="lastKeyUsed">No Usage</div>
+                <div class="lbl" style="font-size:0.7rem;">Last Used</div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="bid-grid">
+            <!-- API Keys Section -->
+            <div class="p-3">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
+                    <h2 class="gradient-text" style="margin:0;font-size:1.1rem;"><i class="fas fa-key"></i> Credentials</h2>
+                    <button class="btn btn-ghost btn-sm" id="refreshKeysBtn" style="padding:0.25rem 0.5rem;font-size:0.65rem;height:auto;"><i class="fas fa-sync"></i> Refresh</button>
+                </div>
+                <div id="keyAlertContainer"></div>
+                <div id="keyManagementContent">
+                    <div style="text-align:center;padding:3rem;">
+                        <div class="spinner" style="margin:0 auto 1rem;"></div>
+                        <p class="text-muted">Fetching your keys...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentation & Tools -->
+            <div class="p-3">
+                <h2 class="gradient-text"><i class="fas fa-book"></i> Interactive Documentation</h2>
+                <p class="text-muted">Access our OpenAPI/Swagger playground to test your integrations in real-time.</p>
+                <a href="http://localhost:3001/api-docs" target="_blank" class="btn btn-ghost btn-full" style="margin-top:1.5rem;padding:2rem;">
+                    <i class="fas fa-rocket"></i> Open Swagger Playground
+                </a>
+                
+                <hr style="margin:2rem 0; border:0; border-top:1px solid rgba(255,255,255,0.05);">
+                
+                <h2 class="gradient-text"><i class="fas fa-shield-alt"></i> Security Guidelines</h2>
+                <div class="text-muted" style="font-size:0.9rem;line-height:1.6;">
+                    <ul style="list-style:none;padding:0;">
+                        <li><i class="fas fa-check-circle" style="color:var(--primary);margin-right:8px;"></i> Never share your API keys in public repositories.</li>
+                        <li><i class="fas fa-check-circle" style="color:var(--primary);margin-right:8px;"></i> Every call is audited for security monitoring.</li>
+                        <li><i class="fas fa-check-circle" style="color:var(--primary);margin-right:8px;"></i> Rate limits apply (100 calls / 15 mins).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Audit Activity -->
+        <div class="glass" style="margin-top:2rem;padding:1.5rem;border-radius:16px;">
+            <h3 style="margin:0 0 1.5rem 0;"><i class="fas fa-history"></i> Recent Security Audit Logs</h3>
+            <div class="table-wrap">
+                <div id="auditLogContainer">
+                    <!-- Logs here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for API Key Generation -->
+    <div id="keyModal" class="modal-overlay">
+        <div class="modal-box glass">
+            <h3><i class="fas fa-plus-circle"></i> New API Key</h3>
+            <p class="text-muted" style="margin-bottom: 1.5rem;">Give your key a name to help you identify it later.</p>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="display:block;margin-bottom:0.5rem;font-weight:600;">Key Name</label>
+                <input type="text" id="modalKeyName" class="form-control" placeholder="e.g. Mobile App, Backend Service" style="background: rgba(0,0,0,0.3);width:100%;padding:0.75rem;border:1px solid var(--border);border-radius:8px;color:white;box-sizing:border-box;">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="display:block;margin-bottom:0.8rem;font-weight:600;font-size:0.85rem;">Permissions</label>
+                <div style="display:grid;grid-template-columns:1fr;gap:0.75rem;padding:1rem;background:rgba(255,255,255,0.02);border-radius:8px;border:1px solid var(--border);">
+                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.8rem;color:var(--text-muted);">
+                        <input type="checkbox" id="perm-alumni" value="read:alumni" checked> read:alumni (Profile access)
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.8rem;color:var(--text-muted);">
+                        <input type="checkbox" id="perm-analytics" value="read:analytics"> read:analytics (Dashboard charts)
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.8rem;color:var(--text-muted);">
+                        <input type="checkbox" id="perm-ar" value="read:alumni_of_day"> read:alumni_of_day (AR feature)
+                    </label>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="cancelModalBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmModalBtn">Generate Key</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/dev-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Analytics — CW2 Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ═══════════ AUTH ═══════════ -->
+<div id="authContainer" class="container">
+    <nav class="nav">
+        <div class="logo">
+            <span class="gradient-text">Alumni</span><span>Analytics</span>
+        </div>
+        <div class="nav-links">
+            <button id="navLogin" class="btn btn-ghost">Login</button>
+            <button id="navRegister" class="btn btn-primary">Join Now</button>
+        </div>
+    </nav>
+
+    <section id="loginPage" class="page">
+        <div class="auth-split-container">
+            <div class="auth-form-side">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Access your professional analytics portal.</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Academic Email</label>
+                        <input type="email" id="loginEmail" placeholder="name@university.ac.uk" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <div style="text-align: right; margin-top: -1rem; margin-bottom: 1.5rem;">
+                        <a href="#" id="forgotPasswordBtn" style="color: var(--primary); font-size: 0.85rem; text-decoration: none; font-weight: 600;">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </form>
+            </div>
+            <div class="auth-visual-side">
+                <i class="fas fa-chart-line fa-5x" style="color: var(--primary); margin-bottom: 2rem;"></i>
+                <h3 style="color: white; font-size: 1.8rem;">Insights Hub</h3>
+                <p style="color: var(--text-muted); text-align: center; margin-top: 1rem;">Real-time trends and alumni distribution.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Page -->
+    <div id="forgotPasswordPage" class="page hidden">
+        <div class="auth-split-container">
+            <div class="auth-form-side">
+                <h2>Reset Access</h2>
+                <p class="subtitle">Enter your email to receive a recovery link.</p>
+                <form id="forgotForm">
+                    <div class="form-group">
+                        <label>Academic Email</label>
+                        <input type="email" id="forgotEmail" placeholder="name@university.ac.uk" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Recovery Link</button>
+                </form>
+
+                <form id="resetForm" class="hidden">
+                    <div class="form-group">
+                        <label>Security Token (from email)</label>
+                        <input type="text" id="resetToken" placeholder="Enter token" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="resetNewPass" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="resetConfirmPass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Update Password</button>
+                </form>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" class="nav-link" id="backToLogin" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Back to Sign In</a>
+                </div>
+            </div>
+            <div class="auth-visual-side">
+                <div style="font-size: 5rem; color: var(--primary); margin-bottom: 2rem;"><i class="fas fa-shield-alt"></i></div>
+                <h3 style="color: white; margin-bottom: 1rem;">Secure Recovery</h3>
+                <p style="color: var(--text-muted); text-align: center;">We'll verify your academic credentials before allowing a password reset.</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="registerPage" class="page hidden">
+        <div class="auth-split-container">
+            <div class="auth-form-side">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join the university's exclusive alumni network.</p>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Academic Email</label>
+                        <input type="email" id="regEmail" placeholder="alumni@university.ac.uk" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Secure Password</label>
+                        <input type="password" id="regPassword" placeholder="Min 8 characters" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+            </div>
+            <div class="auth-visual-side">
+                <i class="fas fa-users fa-5x" style="color: var(--primary); margin-bottom: 2rem;"></i>
+                <h3 style="color: white; font-size: 1.8rem;">Community Power</h3>
+                <p style="color: var(--text-muted); text-align: center; margin-top: 1rem;">Connect with peers and track career progress.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<div id="dashboardContainer" class="dashboard-wrapper hidden">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="gradient-text">Alumni</span><span class="logo-text" style="color: white;">Analytics</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-item active" data-view="overview"><i class="fas fa-th-large"></i> <span>Overview</span></div>
+            <div class="sidebar-item" data-view="insights" data-perm="read:analytics"><i class="fas fa-project-diagram"></i> <span>Insights</span></div>
+            <div class="sidebar-item" data-view="alumni" data-perm="read:alumni"><i class="fas fa-users"></i> <span>Alumni List</span></div>
+            <div class="sidebar-item" data-view="profile"><i class="fas fa-user-circle"></i> <span>Profile</span></div>
+            <div id="logoutBtn" class="sidebar-item" style="margin-top: auto; color: var(--error);"><i class="fas fa-power-off"></i> <span>Logout</span></div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1 id="viewTitle">Overview</h1>
+                <p style="color: var(--text-muted);">Welcome back, <span id="userName" style="color: var(--primary); font-weight: 700;">User</span></p>
+            </div>
+        </header>
+
+        <div id="dashContent">
+            <!-- Dynamic Content -->
+        </div>
+    </main>
+</div>
+
+<script>
+    const API_BASE = window.location.origin + '/api/v1/';
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

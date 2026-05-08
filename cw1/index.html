@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Influencers — Phantasmagoria Ltd</title>
+    <meta name="description" content="The premiere platform for university alumni to showcase achievements and compete for featured daily slots.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="toast-container" aria-live="polite"></div>
+
+<div class="container">
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="logo">
+            <span class="gradient-text">Alumni</span><span>Influencers</span>
+        </div>
+        <div class="nav-links">
+            <button id="navLogin"     class="btn btn-ghost btn-sm"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button id="navRegister"  class="btn btn-ghost btn-sm"><i class="fas fa-user-plus"></i> Register</button>
+            <button id="navDashboard" class="btn btn-primary btn-sm hidden"><i class="fas fa-th-large"></i> Dashboard</button>
+            <button id="navLogout"    class="btn btn-ghost btn-sm hidden"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+
+    <!-- ═══════════ LOGIN PAGE ═══════════ -->
+    <section id="loginPage" class="page hidden">
+        <div class="auth-split-container">
+            <!-- Left Side: Form -->
+            <div class="auth-form-side">
+                <h2 class="gradient-text">Welcome Back</h2>
+                <p class="subtitle">Access your professional dashboard and bidding arena.</p>
+                <!-- Removed Role Selector to decouple Developer Portal -->
+
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">University Email</label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="name@university.ac.uk" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" name="password" required placeholder="••••••••" autocomplete="current-password">
+                            <button type="button" class="password-toggle-btn" data-toggle="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="loginBtn" style="border-radius:50px; padding:1.1rem; font-size:1.1rem; margin-top:1rem;">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+
+                <div class="auth-footer" style="text-align:center; margin-top:2.5rem;">
+                    <a id="linkForgot" href="#">Recovery</a>
+                    &nbsp;·&nbsp;
+                    <a id="linkCreateAccount" href="#">Join</a>
+                    &nbsp;·&nbsp;
+                    <a id="linkVerify" href="#">Verify</a>
+                </div>
+            </div>
+
+            <!-- Right Side: Visual -->
+            <div class="auth-visual-side">
+                <img src="assets/images/auth-visual.png" alt="University Networking">
+                <div class="auth-visual-overlay"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════ REGISTER PAGE ═══════════ -->
+    <section id="registerPage" class="page hidden">
+        <div class="auth-split-container">
+            <!-- Left Side: Form -->
+            <div class="auth-form-side">
+                <h2 class="gradient-text">Create Account</h2>
+                <p class="subtitle">Join the exclusive network of high-achieving alumni.</p>
+                
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" name="name" required placeholder="Your full name" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Academic Email</label>
+                        <input type="email" id="regEmail" name="email" required placeholder="alumni@uow.ac.uk" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Secure Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regPassword" name="password" required placeholder="••••••••" autocomplete="new-password">
+                            <button type="button" class="password-toggle-btn" data-toggle="regPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="registerBtn" style="border-radius:50px; padding:1.1rem; font-size:1.1rem; margin-top:1.5rem;">
+                        <i class="fas fa-user-plus"></i> Sign In
+                    </button>
+                </form>
+
+                <div class="auth-footer" style="text-align:left; margin-top:2.5rem;">
+                    Already a member? <a id="linkLoginFromReg" href="#">Sign In</a>
+                </div>
+            </div>
+
+            <!-- Right Side: Visual -->
+            <div class="auth-visual-side">
+                <img src="assets/images/auth-visual.png" alt="University Networking">
+                <div class="auth-visual-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ VERIFY EMAIL PAGE ═══════════ -->
+    <section id="verifyPage" class="page hidden">
+        <div class="auth-box">
+            <div class="glass card">
+                <h2 class="gradient-text"><i class="fas fa-shield-alt"></i> Verify Identity</h2>
+                <p class="subtitle">Complete the verification process for platform access.</p>
+                <form id="verifyForm" novalidate>
+                    <div class="form-group">
+                        <label for="verifyTokenInput">Secure Token</label>
+                        <input type="text" id="verifyTokenInput" name="token" required placeholder="Input 16-character token">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-check-circle"></i> Confirm Identity</button>
+                </form>
+                <hr class="divider">
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Missed the token?</p>
+                <form id="resendForm" novalidate>
+                    <div style="display:flex;gap:1rem;">
+                        <input type="email" id="resendEmail" name="email" placeholder="Academic Email" style="flex:1;">
+                        <button type="submit" class="btn btn-ghost">Resend</button>
+                    </div>
+                </form>
+                <div class="auth-footer"><a id="linkBackToLogin" href="#">← Return to Login</a></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ═══════════ FORGOT PASSWORD PAGE ═══════════ -->
+    <section id="forgotPasswordPage" class="page hidden">
+        <div class="auth-box">
+            <div class="glass card">
+                <h2 class="gradient-text"><i class="fas fa-key"></i> Recover Access</h2>
+                <p class="subtitle">Securely initiate your standard access recovery protocols.</p>
+                <form id="forgotForm" novalidate>
+                    <div class="form-group">
+                        <label for="forgotEmail">Academic Email</label>
+                        <input type="email" id="forgotEmail" name="email" required placeholder="alumni@uow.ac.uk">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="forgotBtn"><i class="fas fa-paper-plane"></i> Send Recovery Link</button>
+                </form>
+                <div class="auth-footer">
+                    Already have a reset token? <a id="linkHaveToken" href="#">Enter it manually</a><br><br>
+                    <a id="linkBackToLoginFP" href="#">← Return to Authentication</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ RESET PASSWORD PAGE ═══════════ -->
+    <section id="resetPasswordPage" class="page hidden">
+        <div class="auth-box">
+            <div class="glass card">
+                <h2 class="gradient-text"><i class="fas fa-lock-open"></i> Reset Password</h2>
+                <p class="subtitle">Create a new secure password for your account.</p>
+                <form id="resetForm" novalidate>
+                    <!-- Token is hidden — auto-filled from the email link -->
+                    <input type="hidden" id="resetToken" name="token">
+                    <div class="form-group">
+                        <label for="resetPassword">New Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="resetPassword" name="password" required placeholder="Min 8 chars, 1 uppercase, 1 number, 1 symbol">
+                            <button type="button" class="password-toggle-btn" data-toggle="resetPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resetPasswordConfirm">Confirm New Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="resetPasswordConfirm" name="password_confirm" required placeholder="Re-enter your password">
+                            <button type="button" class="password-toggle-btn" data-toggle="resetPasswordConfirm">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="resetBtn"><i class="fas fa-shield-alt"></i> Reset Password</button>
+                </form>
+                <div class="auth-footer">
+                    Didn't receive the email? <a id="linkRequestNewToken" href="#">Request Again</a><br><br>
+                    <a id="linkBackToLoginRP" href="#">← Return to Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <section id="dashboardPage" class="page hidden">
+        <div class="dashboard-container">
+            <!-- Top Sub-Navigation -->
+            <div class="glass dash-header">
+                <div class="dash-brand">
+                    <h3>Alumnus Console</h3>
+                </div>
+                <nav class="dash-nav">
+                    <button id="sidebarProfile" class="dash-nav-btn active">
+                        <i class="fas fa-user-circle"></i> Profile
+                    </button>
+                    <button id="sidebarBidding" class="dash-nav-btn">
+                        <i class="fas fa-gavel"></i> Bidding
+                    </button>
+                    <!-- API Hub removed from Alumni Portal -->
+
+                </nav>
+            </div>
+
+            <!-- Main Content Card -->
+            <div class="glass card" style="min-height: 600px;">
+                <main id="dashContent"></main>
+            </div>
+        </div>
+    </section>
+
+
+</div><!-- /container -->
+
+<!-- API Base URL injected from PHP -->
+<script id="apiUrlProvider">
+    const API_BASE = 'http://localhost:3001/api/v1/';
+</script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
